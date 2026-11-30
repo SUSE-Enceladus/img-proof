@@ -1,3 +1,9 @@
+v9.24.0(2026-11-30)
+==================
+
+- Add --profile option for AWS profiles in EC2 cloud class
+- Remove FIPS test by default from SLES test suite
+
 v9.23.0(2026-11-16)
 ==================
 
