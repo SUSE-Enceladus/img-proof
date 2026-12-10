@@ -6,12 +6,8 @@ def test_sles_motd(
     host,
     get_release_value,
     is_byos,
-    is_suma_proxy,
     get_variant,
-    is_suma,
-    get_suma_server_product,
-    get_suma_proxy_product,
-    get_suma_version
+    is_suma
 ):
     pretty_name = get_release_value('PRETTY_NAME')
     assert pretty_name
@@ -20,12 +16,6 @@ def test_sles_motd(
     assert version
 
     variant = get_variant()
-
-    # Get SUMA version if possible
-    suma_product = get_suma_proxy_product()
-    if not suma_product:
-        suma_product = get_suma_server_product()
-    suma_version = get_suma_version(suma_product)
 
     if 'hardened' in variant:
         pytest.skip('Unable to validate motd in hardened images.')
@@ -71,14 +61,14 @@ def test_sles_motd(
         return any(contain_results)
 
     contain_results = []
-    if is_suma() and suma_version and float(suma_version) >= 5.2:
-        # No registration tools expected in motd for SUMA 5.2 proxy or server
+    if is_suma():
+        # No registration tools expected in motd for SUMA
         registration_tools_expected = False
     else:
         # Rest of versions.
         # reg tools mentioned in in motd expected for any BYOS
-        # except SUMA Proxy <= 5.1
-        registration_tools_expected = is_byos() and not is_suma_proxy()
+        # except SUMA
+        registration_tools_expected = is_byos()
 
     motd = host.file('/etc/motd')
     if motd.exists:
